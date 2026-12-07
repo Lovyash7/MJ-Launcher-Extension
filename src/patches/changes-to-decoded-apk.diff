@@ -1,0 +1,167 @@
+diff -ruN '--exclude=lib' '--exclude=original' '--exclude=unknown' '--exclude=apktool.yml' orig_src/AndroidManifest.xml base_src/AndroidManifest.xml
+--- orig_src/AndroidManifest.xml	2026-12-07 11:01:09.065073852 +0000
++++ base_src/AndroidManifest.xml	2026-12-07 11:14:27.272365806 +0000
+@@ -1,8 +1,9 @@
+ <?xml version="1.0" encoding="utf-8"?>
+-<manifest xmlns:android="http://schemas.android.com/apk/res/android" android:compileSdkVersion="36" android:compileSdkVersionCodename="16" android:requiredSplitTypes="base__abi,base__density" android:splitTypes="" package="git.artdeell.mjlaunch" platformBuildVersionCode="36" platformBuildVersionName="16">
++<manifest xmlns:android="http://schemas.android.com/apk/res/android" android:compileSdkVersion="36" android:compileSdkVersionCodename="16" package="git.artdeell.mjlaunch.ext" platformBuildVersionCode="36" platformBuildVersionName="16">
+     <uses-feature android:glEsVersion="0x00020000"/>
+     <uses-feature android:name="android.hardware.type.pc" android:required="false"/>
+     <uses-feature android:name="android.hardware.usb.host" android:required="false"/>
++    <uses-permission android:name="android.permission.QUERY_ALL_PACKAGES"/>
+     <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
+     <uses-permission android:maxSdkVersion="28" android:name="android.permission.WRITE_EXTERNAL_STORAGE"/>
+     <uses-permission android:maxSdkVersion="28" android:name="android.permission.READ_EXTERNAL_STORAGE"/>
+@@ -25,6 +26,7 @@
+     <uses-permission android:name="android.permission.READ_PHONE_STATE"/>
+     <application android:allowBackup="true" android:allowNativeHeapPointerTagging="false" android:appCategory="game" android:appComponentFactory="androidx.core.app.CoreComponentFactory" android:enableOnBackInvokedCallback="false" android:extractNativeLibs="true" android:hasFragileUserData="true" android:icon="@mipmap/ic_launcher" android:isGame="true" android:label="@string/app_short_name" android:name="git.artdeell.mojo.MojoApplication" android:networkSecurityConfig="@xml/netconfig" android:process=":launcher" android:resizeableActivity="true" android:roundIcon="@mipmap/ic_launcher_round" android:theme="@style/MojoLauncher.AppTheme">
+         <activity android:exported="false" android:name="git.artdeell.mojo.MissingStorageActivity"/>
++        <activity android:exported="false" android:name="git.artdeell.mojo.ext.SkinPickActivity" android:theme="@android:style/Theme.Translucent.NoTitleBar"/>
+         <meta-data android:name="android.max_aspect" android:value="ratio_float"/>
+         <activity android:exported="true" android:label="@string/app_short_name" android:launchMode="singleTop" android:name="git.artdeell.mojo.TestStorageActivity">
+             <intent-filter>
+@@ -65,7 +67,7 @@
+         </service>
+         <uses-library android:name="androidx.window.extensions" android:required="false"/>
+         <uses-library android:name="androidx.window.sidecar" android:required="false"/>
+-        <provider android:authorities="git.artdeell.mjlaunch.androidx-startup" android:exported="false" android:name="androidx.startup.InitializationProvider">
++        <provider android:authorities="git.artdeell.mjlaunch.ext.androidx-startup" android:exported="false" android:name="androidx.startup.InitializationProvider">
+             <meta-data android:name="androidx.profileinstaller.ProfileInstallerInitializer" android:value="androidx.startup"/>
+         </provider>
+         <receiver android:directBootAware="false" android:enabled="true" android:exported="true" android:name="androidx.profileinstaller.ProfileInstallReceiver" android:permission="android.permission.DUMP">
+@@ -82,10 +84,8 @@
+                 <action android:name="androidx.profileinstaller.action.BENCHMARK_OPERATION"/>
+             </intent-filter>
+         </receiver>
+-        <meta-data android:name="com.android.vending.splits.required" android:value="true"/>
+         <meta-data android:name="com.android.stamp.source" android:value="https://play.google.com/store"/>
+         <meta-data android:name="com.android.stamp.type" android:value="STAMP_TYPE_DISTRIBUTION_APK"/>
+-        <meta-data android:name="com.android.vending.splits" android:resource="@xml/splits0"/>
+         <meta-data android:name="com.android.vending.derived.apk.id" android:value="3"/>
+     </application>
+ </manifest>
+Binary files orig_src/build/apk/AndroidManifest.xml and base_src/build/apk/AndroidManifest.xml differ
+Binary files orig_src/build/apk/classes.dex and base_src/build/apk/classes.dex differ
+Binary files orig_src/build/apk/res/anim/abc_fade_in.xml and base_src/build/apk/res/anim/abc_fade_in.xml differ
+Binary files orig_src/build/apk/res/anim/abc_fade_out.xml and base_src/build/apk/res/anim/abc_fade_out.xml differ
+Binary files orig_src/build/apk/res/anim/abc_grow_fade_in_from_bottom.xml and base_src/build/apk/res/anim/abc_grow_fade_in_from_bottom.xml differ
+Binary files orig_src/build/apk/res/anim/abc_popup_enter.xml and base_src/build/apk/res/anim/abc_popup_enter.xml differ
+Binary files orig_src/build/apk/res/anim/abc_popup_exit.xml and base_src/build/apk/res/anim/abc_popup_exit.xml differ
+Binary files orig_src/build/apk/res/anim/abc_shrink_fade_out_from_bottom.xml and base_src/build/apk/res/anim/abc_shrink_fade_out_from_bottom.xml differ
+Binary files orig_src/build/apk/res/anim/abc_slide_in_bottom.xml and base_src/build/apk/res/anim/abc_slide_in_bottom.xml differ
+Binary files orig_src/build/apk/res/anim/abc_slide_in_top.xml and base_src/build/apk/res/anim/abc_slide_in_top.xml differ
+Binary files orig_src/build/apk/res/anim/abc_slide_out_bottom.xml and base_src/build/apk/res/anim/abc_slide_out_bottom.xml differ
+Binary files orig_src/build/apk/res/anim/abc_slide_out_top.xml and base_src/build/apk/res/anim/abc_slide_out_top.xml differ
+Binary files orig_src/build/apk/res/anim/abc_tooltip_enter.xml and base_src/build/apk/res/anim/abc_tooltip_enter.xml differ
+Binary files orig_src/build/apk/res/anim/abc_tooltip_exit.xml and base_src/build/apk/res/anim/abc_tooltip_exit.xml differ
+Binary files orig_src/build/apk/res/anim/btn_checkbox_to_checked_box_inner_merged_animation.xml and base_src/build/apk/res/anim/btn_checkbox_to_checked_box_inner_merged_animation.xml differ
+Binary files orig_src/build/apk/res/anim/btn_checkbox_to_checked_box_outer_merged_animation.xml and base_src/build/apk/res/anim/btn_checkbox_to_checked_box_outer_merged_animation.xml differ
+Binary files orig_src/build/apk/res/anim/btn_checkbox_to_checked_icon_null_animation.xml and base_src/build/apk/res/anim/btn_checkbox_to_checked_icon_null_animation.xml differ
+Binary files orig_src/build/apk/res/anim/btn_checkbox_to_unchecked_box_inner_merged_animation.xml and base_src/build/apk/res/anim/btn_checkbox_to_unchecked_box_inner_merged_animation.xml differ
+Binary files orig_src/build/apk/res/anim/btn_checkbox_to_unchecked_check_path_merged_animation.xml and base_src/build/apk/res/anim/btn_checkbox_to_unchecked_check_path_merged_animation.xml differ
+Binary files orig_src/build/apk/res/anim/btn_checkbox_to_unchecked_icon_null_animation.xml and base_src/build/apk/res/anim/btn_checkbox_to_unchecked_icon_null_animation.xml differ
+Binary files orig_src/build/apk/res/anim/btn_radio_to_off_mtrl_dot_group_animation.xml and base_src/build/apk/res/anim/btn_radio_to_off_mtrl_dot_group_animation.xml differ
+Binary files orig_src/build/apk/res/anim/btn_radio_to_off_mtrl_ring_outer_animation.xml and base_src/build/apk/res/anim/btn_radio_to_off_mtrl_ring_outer_animation.xml differ
+Binary files orig_src/build/apk/res/anim/btn_radio_to_off_mtrl_ring_outer_path_animation.xml and base_src/build/apk/res/anim/btn_radio_to_off_mtrl_ring_outer_path_animation.xml differ
+Binary files orig_src/build/apk/res/anim/btn_radio_to_on_mtrl_dot_group_animation.xml and base_src/build/apk/res/anim/btn_radio_to_on_mtrl_dot_group_animation.xml differ
+Binary files orig_src/build/apk/res/anim/btn_radio_to_on_mtrl_ring_outer_animation.xml and base_src/build/apk/res/anim/btn_radio_to_on_mtrl_ring_outer_animation.xml differ
+Binary files orig_src/build/apk/res/anim/btn_radio_to_on_mtrl_ring_outer_path_animation.xml and base_src/build/apk/res/anim/btn_radio_to_on_mtrl_ring_outer_path_animation.xml differ
+Binary files orig_src/build/apk/res/anim/ext_fade_in_100.xml and base_src/build/apk/res/anim/ext_fade_in_100.xml differ
+Binary files orig_src/build/apk/res/anim/ext_fade_in_25.xml and base_src/build/apk/res/anim/ext_fade_in_25.xml differ
+Binary files orig_src/build/apk/res/anim/ext_fade_in_30.xml and base_src/build/apk/res/anim/ext_fade_in_30.xml differ
+Binary files orig_src/build/apk/res/anim/ext_fade_in_35.xml and base_src/build/apk/res/anim/ext_fade_in_35.xml differ
+Binary files orig_src/build/apk/res/anim/ext_fade_in_40.xml and base_src/build/apk/res/anim/ext_fade_in_40.xml differ
+Binary files orig_src/build/apk/res/anim/ext_fade_in_45.xml and base_src/build/apk/res/anim/ext_fade_in_45.xml differ
+Binary files orig_src/build/apk/res/anim/ext_fade_in_50.xml and base_src/build/apk/res/anim/ext_fade_in_50.xml differ
+Binary files orig_src/build/apk/res/anim/ext_fade_in_55.xml and base_src/build/apk/res/anim/ext_fade_in_55.xml differ
+Binary files orig_src/build/apk/res/anim/ext_fade_in_60.xml and base_src/build/apk/res/anim/ext_fade_in_60.xml differ
+Binary files orig_src/build/apk/res/anim/ext_fade_in_65.xml and base_src/build/apk/res/anim/ext_fade_in_65.xml differ
+Binary files orig_src/build/apk/res/anim/ext_fade_in_70.xml and base_src/build/apk/res/anim/ext_fade_in_70.xml differ
+Binary files orig_src/build/apk/res/anim/ext_fade_in_75.xml and base_src/build/apk/res/anim/ext_fade_in_75.xml differ
+Binary files orig_src/build/apk/res/anim/ext_fade_in_80.xml and base_src/build/apk/res/anim/ext_fade_in_80.xml differ
+Binary files orig_src/build/apk/res/anim/ext_fade_in_85.xml and base_src/build/apk/res/anim/ext_fade_in_85.xml differ
+Binary files orig_src/build/apk/res/anim/ext_fade_in_90.xml and base_src/build/apk/res/anim/ext_fade_in_90.xml differ
+Binary files orig_src/build/apk/res/anim/ext_fade_in_95.xml and base_src/build/apk/res/anim/ext_fade_in_95.xml differ
+Binary files orig_src/build/apk/res/anim/ext_fade_out_100.xml and base_src/build/apk/res/anim/ext_fade_out_100.xml differ
+Binary files orig_src/build/apk/res/anim/ext_fade_out_25.xml and base_src/build/apk/res/anim/ext_fade_out_25.xml differ
+Binary files orig_src/build/apk/res/anim/ext_fade_out_30.xml and base_src/build/apk/res/anim/ext_fade_out_30.xml differ
+Binary files orig_src/build/apk/res/anim/ext_fade_out_35.xml and base_src/build/apk/res/anim/ext_fade_out_35.xml differ
+Binary files orig_src/build/apk/res/anim/ext_fade_out_40.xml and base_src/build/apk/res/anim/ext_fade_out_40.xml differ
+Binary files orig_src/build/apk/res/anim/ext_fade_out_45.xml and base_src/build/apk/res/anim/ext_fade_out_45.xml differ
+Binary files orig_src/build/apk/res/anim/ext_fade_out_50.xml and base_src/build/apk/res/anim/ext_fade_out_50.xml differ
+Binary files orig_src/build/apk/res/anim/ext_fade_out_55.xml and base_src/build/apk/res/anim/ext_fade_out_55.xml differ
+Binary files orig_src/build/apk/res/anim/ext_fade_out_60.xml and base_src/build/apk/res/anim/ext_fade_out_60.xml differ
+Binary files orig_src/build/apk/res/anim/ext_fade_out_65.xml and base_src/build/apk/res/anim/ext_fade_out_65.xml differ
+Binary files orig_src/build/apk/res/anim/ext_fade_out_70.xml and base_src/build/apk/res/anim/ext_fade_out_70.xml differ
+Binary files orig_src/build/apk/res/anim/ext_fade_out_75.xml and base_src/build/apk/res/anim/ext_fade_out_75.xml differ
+Binary files orig_src/build/apk/res/anim/ext_fade_out_80.xml and base_src/build/apk/res/anim/ext_fade_out_80.xml differ
+Binary files orig_src/build/apk/res/anim/ext_fade_out_85.xml and base_src/build/apk/res/anim/ext_fade_out_85.xml differ
+Binary files orig_src/build/apk/res/anim/ext_fade_out_90.xml and base_src/build/apk/res/anim/ext_fade_out_90.xml differ
+Binary files orig_src/build/apk/res/anim/ext_fade_out_95.xml and base_src/build/apk/res/anim/ext_fade_out_95.xml differ
+Binary files orig_src/build/apk/res/anim/ext_grow_in_100.xml and base_src/build/apk/res/anim/ext_grow_in_100.xml differ
+Binary files orig_src/build/apk/res/anim/ext_grow_in_25.xml and base_src/build/apk/res/anim/ext_grow_in_25.xml differ
+Binary files orig_src/build/apk/res/anim/ext_grow_in_30.xml and base_src/build/apk/res/anim/ext_grow_in_30.xml differ
+Binary files orig_src/build/apk/res/anim/ext_grow_in_35.xml and base_src/build/apk/res/anim/ext_grow_in_35.xml differ
+Binary files orig_src/build/apk/res/anim/ext_grow_in_40.xml and base_src/build/apk/res/anim/ext_grow_in_40.xml differ
+Binary files orig_src/build/apk/res/anim/ext_grow_in_45.xml and base_src/build/apk/res/anim/ext_grow_in_45.xml differ
+Binary files orig_src/build/apk/res/anim/ext_grow_in_50.xml and base_src/build/apk/res/anim/ext_grow_in_50.xml differ
+Binary files orig_src/build/apk/res/anim/ext_grow_in_55.xml and base_src/build/apk/res/anim/ext_grow_in_55.xml differ
+Binary files orig_src/build/apk/res/anim/ext_grow_in_60.xml and base_src/build/apk/res/anim/ext_grow_in_60.xml differ
+Binary files orig_src/build/apk/res/anim/ext_grow_in_65.xml and base_src/build/apk/res/anim/ext_grow_in_65.xml differ
+Binary files orig_src/build/apk/res/anim/ext_grow_in_70.xml and base_src/build/apk/res/anim/ext_grow_in_70.xml differ
+Binary files orig_src/build/apk/res/anim/ext_grow_in_75.xml and base_src/build/apk/res/anim/ext_grow_in_75.xml differ
+Binary files orig_src/build/apk/res/anim/ext_grow_in_80.xml and base_src/build/apk/res/anim/ext_grow_in_80.xml differ
+Binary files orig_src/build/apk/res/anim/ext_grow_in_85.xml and base_src/build/apk/res/anim/ext_grow_in_85.xml differ
+Binary files orig_src/build/apk/res/anim/ext_grow_in_90.xml and base_src/build/apk/res/anim/ext_grow_in_90.xml differ
+Binary files orig_src/build/apk/res/anim/ext_grow_in_95.xml and base_src/build/apk/res/anim/ext_grow_in_95.xml differ
+Binary files orig_src/build/apk/res/anim/ext_pop_in_100.xml and base_src/build/apk/res/anim/ext_pop_in_100.xml differ
+Binary files orig_src/build/apk/res/anim/ext_pop_in_25.xml and base_src/build/apk/res/anim/ext_pop_in_25.xml differ
+Binary files orig_src/build/apk/res/anim/ext_pop_in_30.xml and base_src/build/apk/res/anim/ext_pop_in_30.xml differ
+Binary files orig_src/build/apk/res/anim/ext_pop_in_35.xml and base_src/build/apk/res/anim/ext_pop_in_35.xml differ
+Binary files orig_src/build/apk/res/anim/ext_pop_in_40.xml and base_src/build/apk/res/anim/ext_pop_in_40.xml differ
+Binary files orig_src/build/apk/res/anim/ext_pop_in_45.xml and base_src/build/apk/res/anim/ext_pop_in_45.xml differ
+Binary files orig_src/build/apk/res/anim/ext_pop_in_50.xml and base_src/build/apk/res/anim/ext_pop_in_50.xml differ
+Binary files orig_src/build/apk/res/anim/ext_pop_in_55.xml and base_src/build/apk/res/anim/ext_pop_in_55.xml differ
+Binary files orig_src/build/apk/res/anim/ext_pop_in_60.xml and base_src/build/apk/res/anim/ext_pop_in_60.xml differ
+Binary files orig_src/build/apk/res/anim/ext_pop_in_65.xml and base_src/build/apk/res/anim/ext_pop_in_65.xml differ
+Binary files orig_src/build/apk/res/anim/ext_pop_in_70.xml and base_src/build/apk/res/anim/ext_pop_in_70.xml differ
+Binary files orig_src/build/apk/res/anim/ext_pop_in_75.xml and base_src/build/apk/res/anim/ext_pop_in_75.xml differ
+Binary files orig_src/build/apk/res/anim/ext_pop_in_80.xml and base_src/build/apk/res/anim/ext_pop_in_80.xml differ
+Binary files orig_src/build/apk/res/anim/ext_pop_in_85.xml and base_src/build/apk/res/anim/ext_pop_in_85.xml differ
+Binary files orig_src/build/apk/res/anim/ext_pop_in_90.xml and base_src/build/apk/res/anim/ext_pop_in_90.xml differ
+Binary files orig_src/build/apk/res/anim/ext_pop_in_95.xml and base_src/build/apk/res/anim/ext_pop_in_95.xml differ
+Binary files orig_src/build/apk/res/anim/ext_pop_out_100.xml and base_src/build/apk/res/anim/ext_pop_out_100.xml differ
+Binary files orig_src/build/apk/res/anim/ext_pop_out_25.xml and base_src/build/apk/res/anim/ext_pop_out_25.xml differ
+Binary files orig_src/build/apk/res/anim/ext_pop_out_30.xml and base_src/build/apk/res/anim/ext_pop_out_30.xml differ
+Binary files orig_src/build/apk/res/anim/ext_pop_out_35.xml and base_src/build/apk/res/anim/ext_pop_out_35.xml differ
+Binary files orig_src/build/apk/res/anim/ext_pop_out_40.xml and base_src/build/apk/res/anim/ext_pop_out_40.xml differ
+Binary files orig_src/build/apk/res/anim/ext_pop_out_45.xml and base_src/build/apk/res/anim/ext_pop_out_45.xml differ
+Binary files orig_src/build/apk/res/anim/ext_pop_out_50.xml and base_src/build/apk/res/anim/ext_pop_out_50.xml differ
+Binary files orig_src/build/apk/res/anim/ext_pop_out_55.xml and base_src/build/apk/res/anim/ext_pop_out_55.xml differ
+Binary files orig_src/build/apk/res/anim/ext_pop_out_60.xml and base_src/build/apk/res/anim/ext_pop_out_60.xml differ
+Binary files orig_src/build/apk/res/anim/ext_pop_out_65.xml and base_src/build/apk/res/anim/ext_pop_out_65.xml differ
+Binary files orig_src/build/apk/res/anim/ext_pop_out_70.xml and base_src/build/apk/res/anim/ext_pop_out_70.xml differ
+Binary files orig_src/build/apk/res/anim/ext_pop_out_75.xml and base_src/build/apk/res/anim/ext_pop_out_75.xml differ
+Binary files orig_src/build/apk/res/anim/ext_pop_out_80.xml and base_src/build/apk/res/anim/ext_pop_out_80.xml differ
+Binary files orig_src/build/apk/res/anim/ext_pop_out_85.xml and base_src/build/apk/res/anim/ext_pop_out_85.xml differ
+Binary files orig_src/build/apk/res/anim/ext_pop_out_90.xml and base_src/build/apk/res/anim/ext_pop_out_90.xml differ
+Binary files orig_src/build/apk/res/anim/ext_pop_out_95.xml and base_src/build/apk/res/anim/ext_pop_out_95.xml differ
+Binary files orig_src/build/apk/res/anim/ext_shrink_out_100.xml and base_src/build/apk/res/anim/ext_shrink_out_100.xml differ
+Binary files orig_src/build/apk/res/anim/ext_shrink_out_25.xml and base_src/build/apk/res/anim/ext_shrink_out_25.xml differ
+Binary files orig_src/build/apk/res/anim/ext_shrink_out_30.xml and base_src/build/apk/res/anim/ext_shrink_out_30.xml differ
+Binary files orig_src/build/apk/res/anim/ext_shrink_out_35.xml and base_src/build/apk/res/anim/ext_shrink_out_35.xml differ
+Binary files orig_src/build/apk/res/anim/ext_shrink_out_40.xml and base_src/build/apk/res/anim/ext_shrink_out_40.xml differ
+Binary files orig_src/build/apk/res/anim/ext_shrink_out_45.xml and base_src/build/apk/res/anim/ext_shrink_out_45.xml differ
+Binary files orig_src/build/apk/res/anim/ext_shrink_out_50.xml and base_src/build/apk/res/anim/ext_shrink_out_50.xml differ
+Binary files orig_src/build/apk/res/anim/ext_shrink_out_55.xml and base_src/build/apk/res/anim/ext_shrink_out_55.xml differ
+Binary files orig_src/build/apk/res/anim/ext_shrink_out_60.xml and base_src/build/apk/res/anim/ext_shrink_out_60.xml differ
+Binary files orig_src/build/apk/res/anim/ext_shrink_out_65.xml and base_src/build/apk/res/anim/ext_shrink_out_65.xml differ
+Binary files orig_src/build/apk/res/anim/ext_shrink_out_70.xml and base_src/build/apk/res/anim/ext_shrink_out_70.xml differ
+Binary files orig_src/build/apk/res/anim/ext_shrink_out_75.xml and base_src/build/apk/res/anim/ext_shrink_out_75.xml differ
+Binary files orig_src/build/apk/res/anim/ext_shrink_out_80.xml and base_src/build/apk/res/anim/ext_shrink_out_80.xml differ
+Binary files orig_src/build/apk/res/anim/ext_shrink_out_85.xml and base_src/build/apk/res/anim/ext_shrink_out_85.xml differ
+Binary files orig_src/build/apk/res/anim/ext_shrink_out_90.xml and base_src/build/apk/res/anim/ext_shrink_out_90.xml differ
+Binary files orig_src/build/apk/res/anim/ext_shrink_out_95.xml and base_src/build/apk/res/anim/ext_shrink_out_95.xml differ
+Binary files orig_src/build/apk/res/anim/fragment_fast_out_extra_slow_in.xml and base_src/build/apk/res/anim/fragment_fast_out_extra_slow_in.xml differ
+Binary files orig_src/build/apk/res/animator/fragment_close_enter.xml and base_src/build/apk/res/animator/fragment_close_enter.xml differ
+Binary files orig_src/build/apk/res/ani
