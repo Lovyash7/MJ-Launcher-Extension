@@ -1,4 +1,4 @@
-# MJLauncher Ext (fork tidak resmi dari MojoLauncher)
+# MJLauncher Extension (fork tidak resmi dari MojoLauncher)
 
 Fork tidak resmi dari [MojoLauncher](https://github.com/MojoLauncher/MojoLauncher) (berbasis PojavLauncher).
 Proyek ini **tidak berafiliasi** dengan tim MojoLauncher, Mojang, atau Microsoft. Minecraft adalah merek dagang Mojang AB.
