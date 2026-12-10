@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app2="http://schemas.android.com/apk/res-auto">
+    <git.artdeell.mojo.prefs.BackButtonPreference />
+    <PreferenceCategory android:title="@string/preference_category_experimental_settings">
+        <SwitchPreferenceCompat android:title="@string/preference_shader_dump_title" android:key="dump_shaders" android:summary="@string/preference_shader_dump_description" />
+        <SwitchPreferenceCompat android:title="@string/preference_force_big_core_title" android:key="bigCoreAffinity" android:summary="@string/preference_force_big_core_desc" android:defaultValue="false" />
+        <SwitchPreferenceCompat android:title="@string/preference_sysmem_title" android:key="freedrenoSysmem" android:summary="@string/preference_sysmem_summary" android:defaultValue="false" />
+        <SwitchPreferenceCompat android:icon="@drawable/ic_px_dynamic" android:title="@string/preference_alsoft_opensl_title" android:key="alsoftForceOpenSL" android:summary="@string/preference_alsoft_opensl_summary" android:defaultValue="false" />
+        <SwitchPreferenceCompat android:title="@string/preference_ubwc_title" android:key="ubwcWorkaround" android:summary="@string/preference_ubwc_summary" android:defaultValue="false" />
+        <git.artdeell.mojo.ext.SpeedPreference android:icon="@drawable/ic_px_speed" android:max="100" android:title="@string/ext_pref_speed" android:key="ui_speed_pct" android:defaultValue="100" app2:min="25" app2:seekBarIncrement="5" app2:selectable="false" app2:showSeekBarValue="true" />
+    </PreferenceCategory>
+</PreferenceScreen>
